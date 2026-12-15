@@ -1,0 +1,33 @@
+ProductId,ProductName,Category,PriceINR
+AMZ-LAP-01,"Apple MacBook Air M2 (13-inch, 256GB)",Laptops,99900
+AMZ-LAP-02,"Dell XPS 13 Plus (Intel i7, 16GB)",Laptops,124990
+AMZ-LAP-03,"HP Pavilion 15 (Ryzen 5, 16GB)",Laptops,56990
+AMZ-LAP-04,Lenovo IdeaPad Slim 5 (Intel i5),Laptops,52490
+AMZ-ACC-01,Logitech MX Master 3S Wireless Mouse,Accessories,8995
+AMZ-ACC-02,Anker 7-in-1 USB-C Hub Adapter,Accessories,2999
+AMZ-ACC-03,Targus 15.6-inch Laptop Backpack,Accessories,1899
+AMZ-MON-01,Dell 27-inch 4K UHD USB-C Monitor,Monitors,32999
+FLP-MOB-01,"Apple iPhone 15 (128GB, Black)",Smartphones,69999
+FLP-MOB-02,Samsung Galaxy S24 5G (256GB),Smartphones,74999
+FLP-MOB-03,OnePlus 12R 5G (16GB/256GB),Smartphones,42999
+FLP-MOB-04,Redmi Note 13 Pro 5G (128GB),Smartphones,24999
+FLP-AUD-01,Apple AirPods Pro (2nd Gen),Audio,21900
+FLP-AUD-02,Samsung Galaxy Buds2 Pro,Audio,11999
+FLP-PWR-01,Anker 20000mAh Fast Power Bank,Accessories,3499
+FLP-CAS-01,Spigen MagSafe Armor Case,Accessories,1499
+AMZ-TV-01,LG C3 55-inch 4K Smart OLED TV,Smart TVs,119990
+AMZ-TV-02,Sony Bravia 55-inch 4K Google TV,Smart TVs,64990
+AMZ-TV-03,Samsung Crystal 4K 43-inch Smart TV,Smart TVs,32990
+FLP-TV-04,Xiaomi Smart TV X 50-inch 4K,Smart TVs,31999
+AMZ-SND-01,JBL Bar 5.1 Surround Soundbar,Home Audio,34999
+AMZ-SND-02,Sony HT-S20R 5.1ch Home Theatre,Home Audio,17990
+AMZ-STR-01,Amazon Fire TV Stick 4K,Streaming,4999
+AMZ-HP-01,Sony WH-1000XM5 Noise Cancelling Headphones,Audio,26990
+AMZ-HP-02,Bose QuietComfort Ultra Headphones,Audio,32900
+FLP-HP-03,boAt Rockerz 450 Wireless Headphones,Audio,1499
+AMZ-SPK-01,JBL Flip 6 Portable Bluetooth Speaker,Audio,9999
+AMZ-WCH-01,Apple Watch Series 9 GPS (45mm),Wearables,41900
+FLP-WCH-02,Samsung Galaxy Watch 6 (44mm),Wearables,24999
+AMZ-CAM-01,Canon EOS R50 Mirrorless Camera,Cameras,64990
+AMZ-CAM-02,Sony Alpha ZV-E10 Vlogging Camera,Cameras,61490
+AMZ-MEM-01,SanDisk 128GB Extreme PRO SD Card,Accessories,1799
