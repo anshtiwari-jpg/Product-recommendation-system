@@ -1,21 +1,21 @@
 # NEXUS MART — E-Commerce Product Recommendation System (Java 17+)
 
-![Java](https://img.shields.io/badge/Java-17%2B-orange?logo=openjdk&logoColor=white)
-![Build](https://img.shields.io/badge/Build-Maven%20%7C%20Zero%20Dependencies-blue)
-![UI](https://img.shields.io/badge/Live%20UI-Built--in%20Web%20Storefront-teal)
-![License](https://img.shields.io/badge/License-MIT-green)
+[https://img.shields.io/badge/Java-17%2B-orange?logo=openjdk&logoColor=white]
+[https://img.shields.io/badge/Build-Maven%20%7C%20Zero%20Dependencies-blue]
+[https://img.shields.io/badge/Live%20UI-Built--in%20Web%20Storefront-teal]
+[https://img.shields.io/badge/License-MIT-green]
 
-A pure-Java **E-Commerce Product Recommendation Engine** with zero external dependencies, built from a Python/scikit-learn machine learning pipeline into a full-stack **Java 17+ application** with an interactive **Live Web Storefront (`--web`)**. It implements both **Cold-Start Popularity Ranking** and **Item-to-Item Collaborative Filtering** using a sparse utility matrix, custom **Truncated SVD** (subspace iteration + Rayleigh-Ritz + symmetric Jacobi eigensolver), and **Cosine / Pearson Similarity**.
+A pure-Java **E-Commerce Product Recommendation Engine** with zero external dependencies and a built-in **Live Web Storefront (`--web`)**. It combines core **Data Structures & Algorithms** (**Graph**, **BFS**, **Hashing**, and **Sorting**) with **Item-to-Item Collaborative Filtering** (**Truncated SVD** + **Cosine / Pearson Similarity** and **Popularity Ranking**) to generate real-time product recommendations.
 
 ---
 
 ## Preview
 
 ### 1. Top 30 Most Popular Products (`customers_rating.csv`)
-![Top 30 Most Popular Products](docs/images/popular_products.png)
+[docs/images/popular_products.png]
 
 ### 2. Sparsity Reduction & SVD Cosine Recommendations
-![Sparsity and SVD Recommendations Preview](docs/images/recommendation_preview.png)
+[docs/images/recommendation_preview.png]
 
 ---
 
@@ -43,17 +43,14 @@ mvn exec:java -Dexec.args="data/ecommerce_showcase.csv --web"
 
 ---
 
-## Why the Improved Default Mode Matters
+## How the Recommendation Engine Works
 
-In the original notebook (`k = 10` SVD components, `min_ratings = 1`, Pearson correlation), **1,039 of 1,398 products (74.3%)** collapse to near-zero SVD vectors because most users only rate 1–2 items. Correlating near-zero vectors compares floating-point noise rather than user preference.
+The system is designed around four core modules that work together:
 
-To produce meaningful, repeatable recommendations out of the box, the default `improved` mode applies three targeted upgrades:
-
-1. **Cosine Similarity (`--metric cosine`)** instead of Pearson correlation on sparse latent vectors.
-2. **Minimum Rating Threshold (`--min-ratings 5`)** to filter out ultra-sparse tail products before SVD.
-3. **Adaptive Latent Components (`--components 50` / `16`)** to capture richer co-rating structure across the filtered utility matrix.
-
-You can still reproduce the exact original notebook behavior anytime using `--mode notebook`.
+1. **Hashing (`HashMap`) for Fast Lookup:** Stores products by Product ID (`ProductCatalog`) for $O(1)$ average-time retrieval of product names, categories, prices, and ratings.
+2. **Product Graph & BFS Traversal:** Models related and co-rated products as a graph (adjacency list) and uses **Breadth-First Search (BFS)** with a FIFO `Queue` to explore connected recommendations level by level.
+3. **Sorting for Ranking:** Arranges recommended products according to **relevance, rating, or price** before displaying them in the storefront.
+4. **Collaborative Filtering (`improved` Mode):** Uses **Cosine Similarity (`--metric cosine`)**, a **minimum rating filter (`--min-ratings 5`)**, and **Truncated SVD** on the sparse user-item matrix so recommendations stay accurate even when most users only rate a few items. (Use `--mode notebook` to run the original baseline settings.)
 
 ---
 
