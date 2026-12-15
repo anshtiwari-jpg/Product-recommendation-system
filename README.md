@@ -1,21 +1,20 @@
-# NEXUS MART — E-Commerce Product Recommendation System (Java 17+)
+# NEXUS MART — Product Recommendation System (Java 17+)
 
-[https://img.shields.io/badge/Java-17%2B-orange?logo=openjdk&logoColor=white]
-[https://img.shields.io/badge/Build-Maven%20%7C%20Zero%20Dependencies-blue]
-[https://img.shields.io/badge/Live%20UI-Built--in%20Web%20Storefront-teal]
-[https://img.shields.io/badge/License-MIT-green]
+![Java](https://img.shields.io/badge/Java-17%2B-orange?logo=openjdk&logoColor=white)
+![Build](https://img.shields.io/badge/Build-Maven%20%7C%20Zero%20Dependencies-blue)
+![UI](https://img.shields.io/badge/Live%20UI-Built--in%20Web%20Storefront-teal)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-A pure-Java **E-Commerce Product Recommendation Engine** with zero external dependencies and a built-in **Live Web Storefront (`--web`)**. It combines core **Data Structures & Algorithms** (**Graph**, **BFS**, **Hashing**, and **Sorting**) with **Item-to-Item Collaborative Filtering** (**Truncated SVD** + **Cosine / Pearson Similarity** and **Popularity Ranking**) to generate real-time product recommendations.
-
+A pure-Java **E-Commerce Product Recommendation Engine** with zero external dependencies and an interactive **Live Web Storefront (`--web`)**. Designed around core **Data Structures & Algorithms** (**Graph**, **BFS**, **Hashing**, and **Sorting**), it also supports **Popularity Ranking** and **Item-to-Item Collaborative Filtering** using **Truncated SVD** and **Cosine / Pearson Similarity** to generate fast, relevant product recommendations.
 ---
 
 ## Preview
 
 ### 1. Top 30 Most Popular Products (`customers_rating.csv`)
-[docs/images/popular_products.png]
+![Top 30 Most Popular Products](docs/images/popular_products.png)
 
 ### 2. Sparsity Reduction & SVD Cosine Recommendations
-[docs/images/recommendation_preview.png]
+![Sparsity and SVD Recommendations Preview](docs/images/recommendation_preview.png)
 
 ---
 
@@ -45,12 +44,11 @@ mvn exec:java -Dexec.args="data/ecommerce_showcase.csv --web"
 
 ## How the Recommendation Engine Works
 
-The system is designed around four core modules that work together:
+The system combines core **DSA modules** with **Collaborative Filtering** to generate fast and accurate recommendations:
 
-1. **Hashing (`HashMap`) for Fast Lookup:** Stores products by Product ID (`ProductCatalog`) for $O(1)$ average-time retrieval of product names, categories, prices, and ratings.
-2. **Product Graph & BFS Traversal:** Models related and co-rated products as a graph (adjacency list) and uses **Breadth-First Search (BFS)** with a FIFO `Queue` to explore connected recommendations level by level.
-3. **Sorting for Ranking:** Arranges recommended products according to **relevance, rating, or price** before displaying them in the storefront.
-4. **Collaborative Filtering (`improved` Mode):** Uses **Cosine Similarity (`--metric cosine`)**, a **minimum rating filter (`--min-ratings 5`)**, and **Truncated SVD** on the sparse user-item matrix so recommendations stay accurate even when most users only rate a few items. (Use `--mode notebook` to run the original baseline settings.)
+1. **Product Graph & BFS:** Related products are connected in a graph (adjacency list), and **Breadth-First Search (BFS)** with a `Queue` finds connected items level by level.
+2. **Hashing & Sorting:** A `HashMap` provides fast $O(1)$ product lookup by ID, and sorting ranks the final recommendations by **relevance, rating, or price**.
+3. **Improved Collaborative Filtering (`--mode improved`):** In the basic baseline (`--mode notebook`), products with only 1–2 ratings produce weak matches. The default `improved` mode fixes this by filtering out low-rating products (`--min-ratings 5`), using **Cosine Similarity (`--metric cosine`)**, and tuning SVD components for more reliable recommendations.
 
 ---
 
